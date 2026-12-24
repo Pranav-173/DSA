@@ -1,6 +1,6 @@
 # DSA
 
-> Java implementations of core data structures and algorithms from my DSA practice and bootcamp work.
+Java examples of [data structures](Data-Structures/) and [algorithms](Algorithms/), with zero-dependency [behavioral tests](tests/), [bootcamp notes](Notes/), and a [PDF reference](NOTES.pdf).
 
 ## Coverage
 
@@ -34,35 +34,51 @@
 
 ## How the repository is organized
 
-Implementations are grouped by topic so individual examples can be compiled and studied independently. The `Notes/` directory contains learning material from the bootcamp.
+Each topic has its own directory. Start with [binary search](Algorithms/Searching-Algorithms/Binary-Search/BinarySearch.java) to see how the midpoint and bounds change as the search narrows.
 
-Example:
+## Run an example
+
+Use a JDK with `javac` and `java` on your path. The [CI workflow](.github/workflows/ci.yml) uses Java 21. From the repository root, run these commands in a shell.
 
 ```bash
-javac Algorithms/Searching-Algorithms/Binary-Search/BinarySearch.java
-java -cp Algorithms/Searching-Algorithms/Binary-Search BinarySearch
+mkdir -p build/classes
+javac -d build/classes Algorithms/Searching-Algorithms/Binary-Search/BinarySearch.java
+java -cp build/classes BinarySearch
 ```
 
-Check each source file for its exact class and package conventions before compiling.
+Enter the array length, the values in ascending order and the key to find, each on a separate line.
 
-## Learning focus
+```text
+5
+2 4 6 8 10
+8
+```
 
-The repository prioritizes readable implementations and understanding algorithm flow over micro-optimizations.
+The program reports index `3` for the key `8`. Try an absent key such as `7` or an unsorted array to see how the program handles each case.
 
-For stronger interview-preparation value, each implementation can be extended with:
+## Run tests
 
-- time and space complexity notes
-- edge-case coverage
-- small deterministic tests
-- guidance on when the algorithm is useful
+The repository includes a zero-dependency Java test suite under [tests/](tests/) covering all **37** implementations:
 
-## CI
+- [tests/AlgorithmTests.java](tests/AlgorithmTests.java) — all 5 searching algorithms (`LinearSearch`, `BinarySearch`, `FibonacciSearch`, `UniformBinarySearch`, `InterpolationSearch`) and all 9 sorting algorithms (`BubbleSort`, `SelectionSort`, `InsertionSort`, `ShellSort`, `HeapSort`, `MergeSort`, `QuickSort_Hoare`, `QuickSort_Lomuto`, `RadixSort`).
+- [tests/DataStructureTests.java](tests/DataStructureTests.java) — all 23 data structures: graphs (`AdjacencyList`, `AdjacencyMatrix`, `BFS`, `DFS`, `Dijkstra`), `HashTable`, linked lists (`LinkedList`, `DoubleLinkedList`, `CircularLinkedList`), queues (`BoundedQueue`, `CircularQueue`, `PriorityQueue`, `Queue`), `Stack`, and trees/tries (`AVLTree`, `BinarySearchTree`, `BinaryTreeImplementation`, `BinaryTree`, `PrefixArray`, `PrefixTrie`, `SuffixArray`, `SuffixTrie`, `Trie`).
 
-A GitHub Actions workflow performs compile checks on representative Java implementations. CI is intended as a basic build sanity check; it does not prove every algorithm is correct.
+```bash
+mkdir -p build/classes
+javac -Xlint:all -Werror -d build/classes $(find . -name '*.java' -not -path './build/*' | sort)
+java -cp build/classes AlgorithmTests
+java -cp build/classes DataStructureTests
+```
+
+Remove the temporary `build/` directory afterward if you want to keep the working tree clean.
+
+## Checks
+
+GitHub Actions compiles every `.java` file in the repository (both together and standalone) on Java 21 with `-Xlint:all -Werror` and runs both [AlgorithmTests](tests/AlgorithmTests.java) and [DataStructureTests](tests/DataStructureTests.java) on pushes and pull requests.
 
 ## Provenance
 
-This is a maintained learning repository. Some early material originated from a DSA bootcamp/fork; repository history should be treated as the source of truth for attribution.
+This repository is a fork of [Pranav-173/DSA](https://github.com/Pranav-173/DSA). The commit history records the authors of the examples and notes.
 
 ## License
 

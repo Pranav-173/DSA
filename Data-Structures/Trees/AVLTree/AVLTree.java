@@ -1,8 +1,9 @@
 import java.util.*;
+import java.util.Queue;
 
 public class AVLTree {
     static class AVL {
-        private static class Node {
+        static class Node {
             int data;
             int height;
             Node left, right;
@@ -141,7 +142,8 @@ public class AVLTree {
         // -------- REBALANCE --------
         void rebalance(Deque<Node> stack) {
             while (!stack.isEmpty()) {
-                Node node = stack.pop();
+                Node original = stack.pop();
+                Node node = original;
                 updateHeight(node);
 
                 int balance = getBalance(node);
@@ -162,7 +164,7 @@ public class AVLTree {
                     root = node;
                 } else {
                     Node parent = stack.peek();
-                    if (node.data < parent.data) {
+                    if (parent.left == original) {
                         parent.left = node;
                     } else {
                         parent.right = node;
